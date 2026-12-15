@@ -1,0 +1,16 @@
+RewriteEngine On
+RewriteBase /
+
+# Bloquear carpetas internas y .git
+RewriteRule ^(config|controladores|modelos|vendor)(/|$) - [F,L]
+RewriteRule (^|/)\.git - [F,L]
+
+# Bloquear archivos sensibles
+<FilesMatch "^(\.env.*|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# Ruteo (igual que antes)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?views=$1 [QSA,L]

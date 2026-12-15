@@ -1,0 +1,23 @@
+# Variables de entorno y credenciales locales (NUNCA subir .env)
+.env
+.env.*
+!.env.example
+
+# Dependencias de Composer (se regeneran con `composer install`)
+/vendor/
+composer.phar
+
+# Archivos de sistema operativo (Windows / macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Archivos temporales o de editores/IDEs (ajusta si usas otro editor)
+*.log
+*.tmp
+*.bak
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
