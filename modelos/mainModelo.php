@@ -4,27 +4,11 @@ namespace App\modelos;
 
 class mainModelo
 {
-    private $host;
-    private $db_user_name;
-    private $db_user_pass;
-    private $db_name;
-    private $charset;
-
-    public function __construct()
-    {
-        $this->host = $_ENV['HOST'];
-        $this->db_user_name = $_ENV['DB_USER_NAME'];
-        $this->db_user_pass = $_ENV['DB_USER_PASS'];
-        $this->db_name = $_ENV['DB_NAME'];
-        $this->charset = $_ENV['CHARSET'];
-    }
-
     /*------- Funcion para conectar a BD-------*/
-
     public function conectar()
     {
         try {
-            $conexion = new \PDO('mysql:host=' . $this->host . ';dbname=' . $this->db_name . ';charset=' . $this->charset, $this->db_user_name, $this->db_user_pass);
+            $conexion = new \PDO('mysql:host=' . $_ENV['HOST'] . ';dbname=' . $_ENV['DB_NAME'] . ';charset=' . $_ENV['CHARSET'], $_ENV['DB_USER_NAME'], $_ENV['DB_USER_PASS']);
             $conexion->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
             return $conexion;
         } catch (\Exception $e) {
@@ -32,82 +16,7 @@ class mainModelo
         }
     }
 
-    /*------- Funcion para ejecutar consultas simples -------*/
-    protected static function ejecutar_consultas_simple($consulta)
-    {
-        $sql = self::conectar()->prepare($consulta);
-        $sql->execute();
-        return $sql;
-    }
-
-    /*--------- Encriptar cadenas ---------*/
-    public function encryption($string)
-    {
-        $output = FALSE;
-        $key = hash('sha256', $_ENV['SECRET_KEY']);
-        $iv = substr(hash('sha256', $_ENV['SECRET_KEY']), 0, 16);
-        $output = openssl_encrypt($string, $_ENV['METHOD'], $key, 0, $iv);
-        $output = base64_encode($output);
-        return $output;
-    }
-
-
-    /*--------- Desencriptar cadenas ---------*/
-    protected static function decryption($string)
-    {
-        $key = hash('sha256', $_ENV['SECRET_KEY']);
-        $iv = substr(hash('sha256', $_ENV['SECRET_KEY']), 0, 16);
-        $output = openssl_decrypt(base64_decode($string), $_ENV['METHOD'], $key, 0, $iv);
-        return $output;
-    }
-
-    /*--------- Funcion generar codigos aleatorios ---------*/
-    protected static function generar_codigo_aleatorio($letra, $longitud, $numero)
-    {
-        for ($i = 1; $i <= $longitud; $i++) {
-            $aleatorio = rand(0, 9);
-            $letra .= $aleatorio;
-        }
-        return $letra . "-" . $numero;
-    }
-
-
-    /*--------- Funcion generar codigos aleatorios ---------*/
-    protected static function limpiar_cadena($cadena)
-    {
-        $cadena = trim($cadena);
-        $cadena = stripcslashes($cadena);
-        $cadena = str_ireplace("<script>", "", $cadena);
-        $cadena = str_ireplace("</script>", "", $cadena);
-        $cadena = str_ireplace("<script src>", "", $cadena);
-        $cadena = str_ireplace("<script type>", "", $cadena);
-        $cadena = str_ireplace("SELECT * FROM", "", $cadena);
-        $cadena = str_ireplace("DELETE FROM", "", $cadena);
-        $cadena = str_ireplace("INSERT INTO", "", $cadena);
-        $cadena = str_ireplace("DROP TABLE", "", $cadena);
-        $cadena = str_ireplace("DROP DATABASE", "", $cadena);
-        $cadena = str_ireplace("TRUNCATE TABLE", "", $cadena);
-        $cadena = str_ireplace("SHOW TABLES", "", $cadena);
-        $cadena = str_ireplace("SHOW DATABASES", "", $cadena);
-        $cadena = str_ireplace("<?php", "", $cadena);
-        $cadena = str_ireplace("?>", "", $cadena);
-        $cadena = str_ireplace("--", "", $cadena);
-        $cadena = str_ireplace(">", "", $cadena);
-        $cadena = str_ireplace("<", "", $cadena);
-        $cadena = str_ireplace("[", "", $cadena);
-        $cadena = str_ireplace(
-            "]",
-            "",
-            $cadena
-        );
-        $cadena = str_ireplace("^", "", $cadena);
-        $cadena = str_ireplace("==", "", $cadena);
-        $cadena = str_ireplace(" ;", "", $cadena);
-        $cadena = str_ireplace("::", "", $cadena);
-        $cadena = stripcslashes($cadena);
-        $cadena = trim($cadena);
-        return $cadena;
-    } /*--------- Funcion verificar datos ---------*/
+       /*--------- Funcion verificar datos ---------*/
     protected static function
     verificar_datos($filtro, $cadena)
     {
@@ -117,16 +26,18 @@ class mainModelo
             return true;
         }
     }
+
     /*--------- Funcion verificar fechas ---------*/
     protected static function verificar_fechas($fecha)
     {
         $valores = explode('-', $fecha);
-        if (count($valores) == 3 && checkdate($valores[1], $valores[2], $valores[0])) {
+        if (count($valores) == 3 && checkdate((int)$valores[1], (int)$valores[2], (int)$valores[0])) {
             return
                 false;
         } else {
             return true;
         }
+
     } /*--------- Funcion paginador de tablas ---------*/
     protected static function
     paginador_tablas(
@@ -167,7 +78,6 @@ class mainModelo
         <li class="page-item"><a class="page-link" href="' . $url . $Npaginas . '/"><i
                     class="fa-solid fa-angles-right"></i></a></li>';
         }
-
 
         $tabla .= '</ul>
         </nav>';
