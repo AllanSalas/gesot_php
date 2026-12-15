@@ -3,7 +3,6 @@
 namespace App\controladores;
 
 use App\modelos\loginModelo;
-use App\modelos\mainModelo;
 
 class loginControlador extends loginModelo
 {

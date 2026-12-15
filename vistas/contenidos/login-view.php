@@ -30,11 +30,10 @@
 						<label for="UserName" class="form-label">
 							<i class="bi bi-person me-1 text-muted"></i> Email
 						</label>
-						<input type="text"
+						<input type="email"
 							class="form-control"
 							id="UserEmail"
 							name="usuario_mail"
-							maxlength="35"
 							required
 							autofocus>
 					</div>
