@@ -47,7 +47,6 @@ if (!$esPublica) {
 	<?php } else { ?>
 
 		<?php include "./vistas/inc/NavBar.php"; ?>
-
 		<div class="container-fluid flex-grow-1 d-flex flex-column">
 			<div class="row flex-grow-1">
 				<?php include "./vistas/inc/NavLateral.php"; ?>

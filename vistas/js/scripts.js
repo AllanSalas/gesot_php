@@ -1,19 +1,26 @@
-window.addEventListener('DOMContentLoaded', () => {
-    // Ocultar o mostrar el menú en escritorio
-    const boton = document.getElementById('sidebarToggle');
-    const menu = document.getElementById('columnaMenu');
-    if (boton && menu) {
-        boton.addEventListener('click', () => menu.classList.toggle('d-lg-none'));
-    }
+window.addEventListener("DOMContentLoaded", () => {
+  const sidebarToggle = document.getElementById("sidebarToggle");
+  const menuLateral = document.getElementById("menuLateral");
 
-    // Buscador de la tabla
-    const buscador = document.getElementById('buscarTabla');
-    if (buscador) {
-        buscador.addEventListener('input', () => {
-            const texto = buscador.value.toLowerCase();
-            document.querySelectorAll('#tablaDatos tbody tr').forEach(fila => {
-                fila.classList.toggle('d-none', !fila.textContent.toLowerCase().includes(texto));
-            });
-        });
-    }
+  if (sidebarToggle && menuLateral) {
+    sidebarToggle.addEventListener("click", () => {
+      if (window.innerWidth >= 992) {
+        menuLateral.classList.toggle("d-lg-none");
+      }
+    });
+  }
+
+  // Buscador de la tabla
+  const buscador = document.getElementById("buscarTabla");
+  if (buscador) {
+    buscador.addEventListener("input", () => {
+      const texto = buscador.value.toLowerCase();
+      document.querySelectorAll("#tablaDatos tbody tr").forEach((fila) => {
+        fila.classList.toggle(
+          "d-none",
+          !fila.textContent.toLowerCase().includes(texto),
+        );
+      });
+    });
+  }
 });
