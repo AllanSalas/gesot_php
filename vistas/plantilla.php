@@ -37,6 +37,7 @@ if (!$esPublica) {
 	<title><?php echo $_ENV['COMPANY']; ?></title>
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/simple-datatables@10.4.0/dist/style.css" rel="stylesheet">
 </head>
 
 <body class="<?php echo $esPublica ? 'bg-light' : 'd-flex flex-column min-vh-100'; ?>">
@@ -59,6 +60,7 @@ if (!$esPublica) {
 				</div>
 			</div>
 		</div>
+		<script src="https://cdn.jsdelivr.net/npm/simple-datatables@10.4.0/dist/umd/simple-datatables.js"></script>
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 		<script src="<?php echo $_ENV['BASE_URL']; ?>vistas/js/scripts.js"></script>
 	<?php	}	?>

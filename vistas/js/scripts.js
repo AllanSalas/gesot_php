@@ -10,16 +10,19 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Buscador de la tabla
-  const buscador = document.getElementById("buscarTabla");
-  if (buscador) {
-    buscador.addEventListener("input", () => {
-      const texto = buscador.value.toLowerCase();
-      document.querySelectorAll("#tablaDatos tbody tr").forEach((fila) => {
-        fila.classList.toggle(
-          "d-none",
-          !fila.textContent.toLowerCase().includes(texto),
-        );
+  // Todas las tablas con clase "tabla-datos" se vuelven paginables y buscables
+  if (window.simpleDatatables) {
+    document.querySelectorAll(".tabla-datos").forEach((tabla) => {
+      new simpleDatatables.DataTable(tabla, {
+        perPage: 10,
+        perPageSelect: [10, 25, 50],
+        labels: {
+          placeholder: "Buscar...",
+          perPage: "registros por página",
+          noRows: "No hay registros",
+          noResults: "Sin resultados para la búsqueda",
+          info: "Mostrando {start} a {end} de {rows} registros",
+        },
       });
     });
   }
