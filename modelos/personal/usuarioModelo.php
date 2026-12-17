@@ -6,7 +6,27 @@ use App\modelos\mainModelo;
 
 class usuarioModelo extends mainModelo
 {
-    protected function listar_usuarios_modelo($TipoBusqueda, $iduser): array
+    protected function listar_usuarios_modelo(?int $encargadoId = null): array
+    {
+        $sql = "SELECT u.id, u.name AS usuario_nombre, u.nivel, p.name AS planta_nombre
+            FROM users AS u
+            LEFT JOIN plantas AS p ON u.plantaId = p.id
+            WHERE u.nivel != 0";
+
+        if ($encargadoId !== null) {
+            $sql .= " AND u.encargadoId = :encargado";
+        }
+        $sql .= " ORDER BY u.name ASC";
+
+        $stmt = $this->conectar()->prepare($sql);
+        if ($encargadoId !== null) {
+            $stmt->bindValue(':encargado', $encargadoId, \PDO::PARAM_INT);
+        }
+        $stmt->execute();
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    protected function listar_usuarios_modelo2($TipoBusqueda, $iduser): array
     {
         $sqlDatos = "";
         if ($TipoBusqueda == "TodasLasPlantas") {
