@@ -1,7 +1,8 @@
 <?php
+
 use App\controladores\personal\usuarioControlador; ?>
 <div class="container-fluid px-4">
-    <h1 class="mt-4">Personal</h1>
+    <h3 class="mt-4">Personal</h3>
     <?php
     $controlador = new usuarioControlador();
     if (!$controlador->puede_ver_personal()) {
@@ -11,8 +12,8 @@ use App\controladores\personal\usuarioControlador; ?>
     $usuarios = $controlador->listar_usuarios_controlador();
     ?>
     <div class="card mb-4">
-        <div class="container-fluid">
-            <button type="button" class="btn btn-primary">Agregar</button>
+        <div class="container-fluid p-3 left-50">
+           <a href="<?php echo $_ENV['BASE_URL']; ?>usuario/" class="btn btn-primary">Agregar</a>
         </div>
 
         <div class="card-body">
@@ -39,6 +40,14 @@ use App\controladores\personal\usuarioControlador; ?>
                             <td><?php echo htmlspecialchars($u['usuario_nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
                             <td><?php echo $pill; ?></td>
                             <td><?php echo htmlspecialchars($u['planta_nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
+                            <td>
+                                <a href="<?php echo $_ENV['BASE_URL']; ?>usuario/id=<?php echo (int) $u['id']; ?>/"
+                                    class="btn btn-sm" title="Modificar"><i class="bi bi-pencil"></i></a>
+                                <button type="button" class="btn btn-sm btn-bloquear"
+                                    data-id="<?php echo (int) $u['id']; ?>" title="Bloquear"><i class="bi bi-lock"></i></button>
+                                <button type="button" class="btn btn-sm  btn-eliminar"
+                                    data-id="<?php echo (int) $u['id']; ?>" title="Eliminar"><i class="bi bi-trash"></i></button>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
