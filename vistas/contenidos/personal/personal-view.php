@@ -13,7 +13,7 @@ $usuarios = $controlador->listar_usuarios_controlador();
 <div class="container py-4" style="max-width: 960px;">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h4 mb-0">Personal</h1>
-        <a href="<?= $_ENV['BASE_URL'] ?>usuario/" class="btn btn-primary btn-sm">
+        <a href="<?= $_ENV['BASE_URL'] ?>new_usuario/" class="btn btn-primary btn-sm">
             <i class="bi bi-person-plus"></i> Agregar usuario
         </a>
     </div>

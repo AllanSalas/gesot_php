@@ -17,7 +17,8 @@ class vistasModelo
         // Mapa directo: 'nombre-ruta' => 'ruta/del/archivo-view.php'
         $rutas = [
             "home"     => "./vistas/contenidos/home-view.php",
-            "usuario"  => "./vistas/contenidos/personal/usuario-view.php",
+            "new_usuario"  => "./vistas/contenidos/personal/newUsuario-view.php",
+            "edit_usuario"  => "./vistas/contenidos/personal/editUsuario-view.php",
             "personal" => "./vistas/contenidos/personal/personal-view.php",
             "personalindex" => "./vistas/contenidos/personal/personal-inicio-view.php",
         ];

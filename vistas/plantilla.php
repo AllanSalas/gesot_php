@@ -54,7 +54,6 @@ if (!$esPublica) {
 
 				<div class="col-12 col-lg d-flex flex-column p-0">
 					<main class="flex-grow-1">
-						<?php //var_dump($vistas); ?>
 						<?php include $vistas; ?>
 					</main>
 					<?php include "./vistas/inc/footer.php"; ?>
