@@ -60,4 +60,31 @@ class usuarioModelo extends mainModelo
         $stmt->execute();
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
+
+    protected function existe_email_modelo(string $email): bool
+    {
+        $stmt = $this->conectar()->prepare("SELECT id FROM users WHERE email = :email LIMIT 1");
+        $stmt->execute([':email' => $email]);
+        return $stmt->fetch() !== false;
+    }
+
+    protected function guardar_usuario_modelo(array $datos): bool
+    {
+        $sql = "INSERT INTO users
+                (name, email, password, nivel, estado, plantaId, grupoId, encargadoId, createdAt, updatedAt)
+            VALUES
+                (:name, :email, :password, :nivel, 1, :plantaId, :grupoId, :encargadoId, NOW(), NOW())";
+
+        $stmt = $this->conectar()->prepare($sql);
+
+        return $stmt->execute([
+            ':name'        => $datos['name'],
+            ':email'       => $datos['email'],
+            ':password'    => $datos['password'],
+            ':nivel'       => $datos['nivel'],
+            ':plantaId'    => $datos['plantaId'],
+            ':grupoId'     => $datos['grupoId'],
+            ':encargadoId' => $datos['encargadoId'],
+        ]);
+    }
 }
