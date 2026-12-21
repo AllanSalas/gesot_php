@@ -1,57 +1,63 @@
 <?php
 
-use App\controladores\personal\usuarioControlador; ?>
-<div class="container-fluid px-4">
-    <h3 class="mt-4">Personal</h3>
-    <?php
-    $controlador = new usuarioControlador();
-    if (!$controlador->puede_ver_personal()) {
-        echo '<div class="alert alert-warning m-4">No tienes permisos suficientes</div>';
-        return;
-    }
-    $usuarios = $controlador->listar_usuarios_controlador();
-    ?>
-    <div class="card mb-4">
-        <div class="container-fluid p-3 left-50">
-           <a href="<?php echo $_ENV['BASE_URL']; ?>usuario/" class="btn btn-primary">Agregar</a>
-        </div>
+use App\controladores\personal\usuarioControlador;
 
-        <div class="card-body">
-            <table class="tabla-datos table table-hover w-100">
-                <thead>
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Nivel</th>
-                        <th>Planta</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($usuarios as $u):
-                        $nivelBucle = $u['nivel'];
-                        $pill = match ((int) $u['nivel']) {
-                            1 => '<span class="badge rounded-pill text-bg-danger">Administrador</span>',
-                            2 => '<span class="badge rounded-pill text-bg-success">Jefe</span>',
-                            3 => '<span class="badge rounded-pill text-bg-warning">Supervisor</span>',
-                            default => '<span class="badge rounded-pill text-bg-primary">Técnico</span>',
-                        };
-                    ?>
+$controlador = new usuarioControlador();
+if (!$controlador->puede_ver_personal()) {
+    echo '<div class="alert alert-warning m-4">No tienes permisos suficientes</div>';
+    return;
+}
+$usuarios = $controlador->listar_usuarios_controlador();
+
+?>
+<div class="container py-4" style="max-width: 960px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">Personal</h1>
+        <a href="<?= $_ENV['BASE_URL'] ?>usuario/" class="btn btn-primary btn-sm">
+            <i class="bi bi-person-plus"></i> Agregar usuario
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="tabla-datos table table-hover align-middle w-100">
+                    <thead class="table-light">
                         <tr>
-                            <td><?php echo htmlspecialchars($u['usuario_nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
-                            <td><?php echo $pill; ?></td>
-                            <td><?php echo htmlspecialchars($u['planta_nombre'], ENT_QUOTES, 'UTF-8'); ?></td>
-                            <td>
-                                <a href="<?php echo $_ENV['BASE_URL']; ?>usuario/id=<?php echo (int) $u['id']; ?>/"
-                                    class="btn btn-sm" title="Modificar"><i class="bi bi-pencil"></i></a>
-                                <button type="button" class="btn btn-sm btn-bloquear"
-                                    data-id="<?php echo (int) $u['id']; ?>" title="Bloquear"><i class="bi bi-lock"></i></button>
-                                <button type="button" class="btn btn-sm  btn-eliminar"
-                                    data-id="<?php echo (int) $u['id']; ?>" title="Eliminar"><i class="bi bi-trash"></i></button>
-                            </td>
+                            <th>Nombre</th>
+                            <th>Nivel</th>
+                            <th>Planta</th>
+                            <th class="text-end">Acciones</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($usuarios as $u):
+                            [$color, $rol] = match ((int) $u['nivel']) {
+                                1 => ['danger', 'Administrador'],
+                                2 => ['success', 'Jefe'],
+                                3 => ['warning', 'Supervisor'],
+                                default => ['primary', 'Técnico'],
+                            };
+                        ?>
+                            <tr>
+                                <td class="fw-semibold"><?= htmlspecialchars($u['usuario_nombre'], ENT_QUOTES, 'UTF-8') ?></td>
+                                <td>
+                                    <span class="badge rounded-pill bg-<?= $color ?>-subtle text-<?= $color ?>-emphasis"><?= $rol ?></span>
+                                </td>
+                                <td><?= htmlspecialchars($u['planta_nombre'] ?? 'Sin planta', ENT_QUOTES, 'UTF-8') ?></td>
+                                <td class="text-end text-nowrap">
+                                    <a href="<?= $_ENV['BASE_URL'] ?>usuario/<?= (int) $u['id'] ?>/"
+                                        class="btn btn-sm btn-outline-primary" title="Modificar"><i class="bi bi-pencil"></i></a>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary btn-bloquear"
+                                        data-id="<?= (int) $u['id'] ?>" title="Bloquear"><i class="bi bi-lock"></i></button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar"
+                                        data-id="<?= (int) $u['id'] ?>" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>

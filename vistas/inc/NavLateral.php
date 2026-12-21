@@ -25,7 +25,7 @@
 				</a>
 			</li>
 			<li class="nav-item">
-				<a class="nav-link link-dark rounded-2 py-2 px-3" href="<?php echo $_ENV['BASE_URL']; ?>personal/">
+				<a class="nav-link link-dark rounded-2 py-2 px-3" href="<?php echo $_ENV['BASE_URL']; ?>personalindex/">
 					<i class="bi bi-people me-2 text-primary"></i>Personal
 				</a>
 			</li>

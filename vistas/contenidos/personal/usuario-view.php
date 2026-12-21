@@ -18,106 +18,90 @@ $plantas = $controlador->plantas_permitidas_controlador();
 $grupos = $controlador->grupos_permitidos_controlador();
 ?>
 
-<div class="container py-3" style="max-width: 440px;">
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-3">
-            <h6 class="fw-semibold mb-3">Crear Cuenta</h6>
-            <?php if ($resultado !== null): ?>
-                <div class="alert alert-<?= $resultado['ok'] ? 'success' : 'danger' ?> py-2 small">
-                    <?= htmlspecialchars($resultado['mensaje'], ENT_QUOTES, 'UTF-8') ?>
-                </div>
-            <?php endif; ?>
-            <form method="POST" action="" class="needs-validation small" novalidate>
-                <div class="row g-2 mb-2">
-                    <div class="col-sm-6">
-                        <label for="nameId" class="form-label mb-1">Nombres</label>
-                        <input type="text" class="form-control form-control-sm" id="nameId" name="nombres" placeholder="Nombre Apellido" required>
-                        <div class="invalid-feedback">Ingresa el nombre.</div>
-                    </div>
-                    <div class="col-sm-6">
-                        <label for="email" class="form-label mb-1">Email</label>
-                        <input type="email" class="form-control form-control-sm" id="email" name="email" placeholder="correo@ejemplo.com" required>
-                        <div class="invalid-feedback">Ingresa un correo válido.</div>
-                    </div>
-                </div>
-
-                <div class="row g-2 mb-2">
-                    <div id="contenedor" class="col-12"></div>
-                    <div class="col-sm-6">
-                        <label for="password1" class="form-label mb-1">Contraseña</label>
-                        <input type="password" class="form-control form-control-sm" id="password1" name="password" required>
-                        <div class="invalid-feedback">Ingresa la contraseña.</div>
-                    </div>
-                    <div class="col-sm-6">
-                        <label for="password2" class="form-label mb-1">Confirmar</label>
-                        <input type="password" class="form-control form-control-sm" id="password2" name="password_confirm" required>
-                        <div class="invalid-feedback">Confirma la contraseña.</div>
-                    </div>
-                </div>
-
-                <div class="mb-2">
-                    <label class="form-label d-block mb-1">Tipo de Cuenta</label>
-                    <div class="d-flex flex-wrap gap-2">
-                        <div class="form-check form-check-inline m-0">
-                            <input class="form-check-input" type="radio" name="tipo_cuenta" id="rolAdmin" value="administrador">
-                            <label class="form-check-label" for="rolAdmin">Admin</label>
-                        </div>
-                        <div class="form-check form-check-inline m-0">
-                            <input class="form-check-input" type="radio" name="tipo_cuenta" id="rolJefe" value="jefe">
-                            <label class="form-check-label" for="rolJefe">Jefe</label>
-                        </div>
-                        <div class="form-check form-check-inline m-0">
-                            <input class="form-check-input" type="radio" name="tipo_cuenta" id="rolSupervisor" value="supervisor">
-                            <label class="form-check-label" for="rolSupervisor">Supervisor</label>
-                        </div>
-                        <div class="form-check form-check-inline m-0">
-                            <input class="form-check-input" type="radio" name="tipo_cuenta" id="rolTecnico" value="tecnico" checked>
-                            <label class="form-check-label" for="rolTecnico">Técnico</label>
-                        </div>
-                    </div>
-                </div>
-
-                <input type="hidden" name="token" value="<?php echo htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8'); ?>">
-
-                <div class="row g-2 mb-2">
-                    <div class="col-sm-6">
-                        <label for="plantaId" class="form-label mb-1">Planta</label>
-                        <select class="form-select form-select-sm" id="plantaId" name="plantaId" required
-                            data-grupos="..."
-                            data-cargar-jefe="true">
-                            <option value="">Selecciona</option>
-                            <?php foreach ($plantas as $p): ?>
-                                <option value="<?php echo (int) $p['id']; ?>">
-                                    <?php echo htmlspecialchars($p['name'], ENT_QUOTES, 'UTF-8'); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                        <div class="invalid-feedback">Selecciona la planta.</div>
-                    </div>
-                    <div class="col-sm-6">
-                        <label for="grupoId" class="form-label mb-1">Grupo</label>
-                        <select class="form-select form-select-sm" id="grupoId" name="grupoId" required disabled
-                            data-grupos="<?php echo htmlspecialchars(json_encode($grupos), ENT_QUOTES, 'UTF-8'); ?>">
-                            <option value="">Selecciona</option>
-                        </select>
-                        <div class="invalid-feedback">Selecciona el grupo.</div>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <input type="hidden" id="idJefe" name="idJefe">
-                    <label for="nameJefe" class="form-label mb-1">Jefatura</label>
-                    <input
-                        type="text"
-                        class="form-control form-control-sm"
-                        id="nameJefe"
-                        name="nombreJefe"
-                        readonly>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-sm w-100">Guardar</button>
-            </form>
-        </div>
+<div class="container py-4" style="max-width: 720px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">Crear cuenta</h1>
+        <a href="<?= $_ENV['BASE_URL'] ?>personal/" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Volver a personal
+        </a>
     </div>
+
+    <?php if ($resultado !== null): ?>
+        <div class="alert alert-<?= $resultado['ok'] ? 'success' : 'danger' ?> py-2">
+            <?= htmlspecialchars($resultado['mensaje'], ENT_QUOTES, 'UTF-8') ?>
+        </div>
+    <?php endif; ?>
+
+    <form method="POST" action="" class="card shadow-sm">
+        <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" id="idJefe" name="idJefe">
+
+        <div class="card-body p-4">
+            <h2 class="h6 mb-3">Datos personales</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="nameId" class="form-label">Nombres</label>
+                    <input type="text" class="form-control" id="nameId" name="nombres" placeholder="Nombre Apellido" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            <h2 class="h6 mb-3">Acceso</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="password1" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="password1" name="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                    <div class="form-text">Mínimo 8 caracteres.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="password2" class="form-label">Confirmar contraseña</label>
+                    <input type="password" class="form-control" id="password2" name="password_confirm" autocomplete="new-password" required>
+                </div>
+                <div id="contenedor" class="col-12"></div>
+                <div class="col-12">
+                    <span class="form-label d-block">Tipo de cuenta</span>
+                    <div class="btn-group w-100" role="group" aria-label="Tipo de cuenta">
+                        <?php foreach (['administrador' => 'Admin', 'jefe' => 'Jefe', 'supervisor' => 'Supervisor', 'tecnico' => 'Técnico'] as $valor => $texto): ?>
+                            <input type="radio" class="btn-check" name="tipo_cuenta" id="rol-<?= $valor ?>" value="<?= $valor ?>" <?= $valor === 'tecnico' ? 'checked' : '' ?>>
+                            <label class="btn btn-outline-primary" for="rol-<?= $valor ?>"><?= $texto ?></label>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            <h2 class="h6 mb-3">Asignación</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="plantaId" class="form-label">Planta</label>
+                    <select class="form-select" id="plantaId" name="plantaId" required>
+                        <option value="">Selecciona</option>
+                        <?php foreach ($plantas as $p): ?>
+                            <option value="<?= (int) $p['id'] ?>"><?= htmlspecialchars($p['name'], ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="grupoId" class="form-label">Grupo</label>
+                    <select class="form-select" id="grupoId" name="grupoId" required disabled
+                        data-grupos="<?= htmlspecialchars(json_encode($grupos), ENT_QUOTES, 'UTF-8') ?>">
+                        <option value="">Selecciona</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label for="nameJefe" class="form-label">Jefatura</label>
+                    <input type="text" class="form-control bg-body-secondary" id="nameJefe" placeholder="Se completa al elegir el grupo" readonly>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer text-end">
+            <button type="submit" class="btn btn-primary px-4">Crear cuenta</button>
+        </div>
+    </form>
 </div>
 <script src="<?php echo $_ENV['BASE_URL']; ?>vistas/js/personal/usuario.js"></script>

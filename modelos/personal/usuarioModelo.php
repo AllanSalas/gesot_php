@@ -87,4 +87,78 @@ class usuarioModelo extends mainModelo
             ':encargadoId' => $datos['encargadoId'],
         ]);
     }
+
+    protected function CountUsersModelo()
+    {
+        $sql = "SELECT COUNT(id) as total_usuarios 
+        FROM `users`
+        WHERE estado=1";
+        $stmt = $this->conectar()->prepare($sql);
+        $stmt->execute();
+        return (int) $stmt->fetchColumn();
+        //return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    protected function CountPlantasModelo()
+    {
+        $sql = "SELECT COUNT(id) as total_plantas 
+        FROM `plantas`
+        WHERE estado=1";
+        $stmt = $this->conectar()->prepare($sql);
+        $stmt->execute();
+        return (int) $stmt->fetchColumn();
+        //return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    protected function CountGruposModelo()
+    {
+        $sql = "SELECT COUNT(id) as total_grupos
+        FROM `grupos`
+        WHERE estado=1";
+        $stmt = $this->conectar()->prepare($sql);
+        $stmt->execute();
+        return (int) $stmt->fetchColumn();
+        //return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    protected function PlantasActivas()
+    {
+        $sql = "SELECT
+                p.id,
+                p.name,
+                COUNT(u.id) AS total
+                FROM `plantas` AS p
+                LEFT JOIN `users` AS u
+                ON u.plantaId = p.id
+                AND u.estado = 1
+                GROUP BY p.id, p.name
+                ORDER BY total DESC, p.name ASC";
+        $stmt = $this->conectar()->prepare($sql);
+        $stmt->execute();
+        // return (int) $stmt->fetchColumn();
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    protected function GruposActivas()
+    {
+        $sql = "SELECT
+                g.id,
+                g.name AS nameGrupo,
+                p.name AS namePlanta,
+                COUNT(u.id) AS total
+            FROM `grupos` AS g
+            LEFT JOIN `plantas` AS p
+                ON g.plantaId = p.id
+            LEFT JOIN `users` AS u
+                ON u.grupoId = g.id
+               AND u.estado = 1
+            WHERE g.estado = 1
+            GROUP BY g.id, g.name, p.name
+            HAVING COUNT(u.id) > 0
+            ORDER BY total DESC, g.name ASC";
+
+        $stmt = $this->conectar()->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
 }

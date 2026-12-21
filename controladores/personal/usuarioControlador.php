@@ -110,4 +110,24 @@ class usuarioControlador extends usuarioModelo
 
         return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario creado.' : 'No se pudo guardar.'];
     }
+
+    public function resumen_personal_controlador()
+    {
+        $totalUsuarios = $this->CountUsersModelo();
+        $total_plantas = $this->CountPlantasModelo();
+        $total_grupos = $this->CountGruposModelo();
+        $PlantasActivas = $this->PlantasActivas();
+        $GruposActivas = $this->GruposActivas();
+
+
+        $AllInfo = [
+            'total_usuarios' => $totalUsuarios,
+            'total_plantas'  => $total_plantas,
+            'total_grupos'   => $total_grupos,
+            'por_planta'     => $PlantasActivas,
+            'por_grupo'      => $GruposActivas,
+        ];
+
+        return $AllInfo;
+    }
 }

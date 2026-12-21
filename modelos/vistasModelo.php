@@ -19,6 +19,7 @@ class vistasModelo
             "home"     => "./vistas/contenidos/home-view.php",
             "usuario"  => "./vistas/contenidos/personal/usuario-view.php",
             "personal" => "./vistas/contenidos/personal/personal-view.php",
+            "personalindex" => "./vistas/contenidos/personal/personal-inicio-view.php",
         ];
 
         if (isset($rutas[$vistas]) && is_file($rutas[$vistas])) {
