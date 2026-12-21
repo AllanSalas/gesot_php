@@ -7,6 +7,13 @@ if (!$controlador->puede_ver_personal()) {
     echo '<div class="alert alert-warning py-2 small m-3">No tienes permisos suficientes</div>';
     return;
 }
+
+$resultado = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $resultado = $controlador->guardar_usuario_controlador();
+}
+
+
 $plantas = $controlador->plantas_permitidas_controlador();
 $grupos = $controlador->grupos_permitidos_controlador();
 ?>
@@ -15,7 +22,11 @@ $grupos = $controlador->grupos_permitidos_controlador();
     <div class="card border-0 shadow-sm">
         <div class="card-body p-3">
             <h6 class="fw-semibold mb-3">Crear Cuenta</h6>
-
+            <?php if ($resultado !== null): ?>
+                <div class="alert alert-<?= $resultado['ok'] ? 'success' : 'danger' ?> py-2 small">
+                    <?= htmlspecialchars($resultado['mensaje'], ENT_QUOTES, 'UTF-8') ?>
+                </div>
+            <?php endif; ?>
             <form method="POST" action="" class="needs-validation small" novalidate>
                 <div class="row g-2 mb-2">
                     <div class="col-sm-6">
@@ -96,12 +107,12 @@ $grupos = $controlador->grupos_permitidos_controlador();
                 <div class="mb-3">
                     <input type="hidden" id="idJefe" name="idJefe">
                     <label for="nameJefe" class="form-label mb-1">Jefatura</label>
-                    <input 
-                    type="text" 
-                    class="form-control form-control-sm" 
-                    id="nameJefe" 
-                    name="nombreJefe"
-                    readonly>
+                    <input
+                        type="text"
+                        class="form-control form-control-sm"
+                        id="nameJefe"
+                        name="nombreJefe"
+                        readonly>
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-sm w-100">Guardar</button>
