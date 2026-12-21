@@ -46,4 +46,68 @@ class usuarioControlador extends usuarioModelo
         }
         return $this->listar_grupos_modelo();
     }
+
+    public function guardar_usuario_controlador(): array
+    {
+        // 1. Permiso y token
+        if (
+            !$this->puede_ver_personal()
+            || !hash_equals($_SESSION['token_gesot'], (string) ($_POST['token'] ?? ''))
+        ) {
+            return ['ok' => false, 'mensaje' => 'Solicitud no autorizada.'];
+        }
+
+        // 2. Leer datos
+        $name     = trim($_POST['nombres'] ?? '');
+        $email    = trim($_POST['email'] ?? '');
+        $clave    = $_POST['password'] ?? '';
+        $confirma = $_POST['password_confirm'] ?? '';
+        $grupoId  = (int) ($_POST['grupoId'] ?? 0);
+        $plantaId = (int) ($_POST['plantaId'] ?? 0);
+
+        // 3. Validar
+        if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return ['ok' => false, 'mensaje' => 'Revisa el nombre y el correo.'];
+        }
+        if (strlen($clave) < 8 || strlen($clave) > 72 || $clave !== $confirma) {
+            return ['ok' => false, 'mensaje' => 'La clave debe tener entre 8 y 72 caracteres y coincidir.'];
+        }
+
+        $roles = ['administrador' => 1, 'jefe' => 2, 'supervisor' => 3, 'tecnico' => 4];
+        $nivel = $roles[$_POST['tipo_cuenta'] ?? ''] ?? null;
+
+        // Un jefe (2) solo crea niveles inferiores al suyo
+        if ($nivel === null || ((int) $_SESSION['level'] === 2 && $nivel <= 2)) {
+            return ['ok' => false, 'mensaje' => 'Tipo de cuenta no permitido.'];
+        }
+
+        // 4. El grupo debe ser uno permitido y de la planta elegida
+        $grupo = null;
+        foreach ($this->grupos_permitidos_controlador() as $g) {
+            if ((int) $g['idGrupo'] === $grupoId && (int) $g['plantaId'] === $plantaId) {
+                $grupo = $g;
+                break;
+            }
+        }
+        if ($grupo === null) {
+            return ['ok' => false, 'mensaje' => 'Grupo no válido.'];
+        }
+
+        if ($this->existe_email_modelo($email)) {
+            return ['ok' => false, 'mensaje' => 'Ese correo ya está registrado.'];
+        }
+
+        // 5. Guardar
+        $ok = $this->guardar_usuario_modelo([
+            'name'        => $name,
+            'email'       => $email,
+            'password'    => password_hash($clave, PASSWORD_DEFAULT),
+            'nivel'       => $nivel,
+            'plantaId'    => $plantaId,
+            'grupoId'     => $grupoId,
+            'encargadoId' => $grupo['encargadoId'],
+        ]);
+
+        return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario creado.' : 'No se pudo guardar.'];
+    }
 }
