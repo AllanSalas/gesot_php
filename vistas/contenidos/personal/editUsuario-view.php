@@ -8,8 +8,14 @@ if (!$controlador->puede_ver_personal()) {
     return;
 }
 
+$resultado = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $resultado = $controlador->guardar_usuario_controlador();
+}
+
+
 $datos_usuario = $controlador->datos_usuario_controlador("Unico", $pagina[1]);
-var_dump($datos_usuario);
+
 if (is_array($datos_usuario) && count($datos_usuario) === 1) {
     $campos = $datos_usuario[0];
     $plantas = $controlador->plantas_permitidas_controlador();
@@ -19,7 +25,7 @@ if (is_array($datos_usuario) && count($datos_usuario) === 1) {
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h1 class="h4 mb-0">Editar cuenta</h1>
             <a href="<?= $_ENV['BASE_URL'] ?>personal/" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-arrow-left"></i> Volver a personal
+                <i class="bi bi-arrow-left"></i> Volver a personal2
             </a>
         </div>
 
@@ -55,7 +61,7 @@ if (is_array($datos_usuario) && count($datos_usuario) === 1) {
                             id="email"
                             name="email"
                             placeholder="correo@ejemplo.com"
-                            value=<?= $campos['email'] ?>
+                            value="<?= htmlspecialchars($campos['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                             required>
                     </div>
                 </div>
@@ -76,9 +82,28 @@ if (is_array($datos_usuario) && count($datos_usuario) === 1) {
                     <div class="col-12">
                         <span class="form-label d-block">Tipo de cuenta</span>
                         <div class="btn-group w-100" role="group" aria-label="Tipo de cuenta">
+
                             <?php foreach (['administrador' => 'Admin', 'jefe' => 'Jefe', 'supervisor' => 'Supervisor', 'tecnico' => 'Técnico'] as $valor => $texto): ?>
-                                <input type="radio" class="btn-check" name="tipo_cuenta" id="rol-<?= $valor ?>" value="<?= $valor ?>" <?= $valor === 'tecnico' ? 'checked' : '' ?>>
-                                <label class="btn btn-outline-primary" for="rol-<?= $valor ?>"><?= $texto ?></label>
+                                <?php
+                                $cargo = "";
+                                if ($campos['nivel'] === 1) {
+                                    $cargo = 'administrador';
+                                } else if ($campos['nivel'] === 2) {
+                                    $cargo = 'jefe';
+                                } else if ($campos['nivel'] === 3) {
+                                    $cargo = 'supervisor';
+                                } else if ($campos['nivel'] === 4) {
+                                    $cargo = 'tecnico';
+                                }
+                                ?>
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="tipo_cuenta"
+                                    id="rol-<?= $valor ?>"
+                                    value="<?= $valor ?>"
+                                    <?= $valor === $cargo ? 'checked' : '' ?>
+                                    <label class="btn btn-outline-primary" for="rol-<?= $valor ?>"><?= $texto ?></label>
                             <?php endforeach; ?>
                         </div>
                     </div>
@@ -92,15 +117,16 @@ if (is_array($datos_usuario) && count($datos_usuario) === 1) {
                         <select class="form-select" id="plantaId" name="plantaId" required>
                             <option value="">Selecciona</option>
                             <?php foreach ($plantas as $p): ?>
-                                <option value="<?= (int) $p['id'] ?>"><?= htmlspecialchars($p['name'], ENT_QUOTES, 'UTF-8') ?></option>
+                                <option value="<?= (int) $p['id'] ?>" <?= (int) $p['id'] === (int) $campos['plantaId'] ? 'selected' : '' ?>><?= htmlspecialchars($p['name'], ENT_QUOTES, 'UTF-8') ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="col-md-6">
                         <label for="grupoId" class="form-label">Grupo</label>
                         <select class="form-select" id="grupoId" name="grupoId" required disabled
+                            <select class="form-select" id="grupoId" name="grupoId" required disabled
+                            data-actual="<?= (int) $campos['grupoId'] ?>"
                             data-grupos="<?= htmlspecialchars(json_encode($grupos), ENT_QUOTES, 'UTF-8') ?>">
-                            <option value="">Selecciona</option>
                         </select>
                     </div>
                     <div class="col-12">

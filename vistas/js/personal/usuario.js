@@ -1,3 +1,4 @@
+//precargar los select
 document.addEventListener("DOMContentLoaded", () => {
   // Referencias a los controles del formulario (selects de ubicación e inputs de jefatura)
   const selPlanta = document.getElementById("plantaId");
@@ -51,6 +52,13 @@ document.addEventListener("DOMContentLoaded", () => {
         selGrupo.add(option);
       });
 
+    const grupoActual = selGrupo.dataset.actual;
+    const existe = [...selGrupo.options].some((o) => o.value === grupoActual);
+
+    if (existe) {
+      selGrupo.value = grupoActual;
+      actualizarJefatura();
+    }
     // Habilita el select solo cuando hay una planta seleccionada y resetea jefatura
     selGrupo.disabled = plantaId === "";
     limpiarJefatura();
@@ -64,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
   cargarGrupos();
 });
 
+//valida contraseñas
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("form");
   const password1 = document.getElementById("password1");
