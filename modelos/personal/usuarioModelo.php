@@ -161,4 +161,27 @@ class usuarioModelo extends mainModelo
         $stmt->execute();
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
+
+    protected function datos_usuario_modelo(?string $tipo, ?int $id): array
+    {
+        if ($tipo === "Unico") {
+            if ($id === null) {
+                return [];
+            }
+
+            $sql = "SELECT name, email, nivel, estado, plantaId, grupoId FROM users WHERE id = :id";
+            $stmt = $this->conectar()->prepare($sql);
+            $stmt->execute([':id' => $id]);
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        }
+
+        if ($tipo === "Conteo") {
+            $sql = "SELECT name, email, nivel, estado, plantaId, grupoId FROM users";
+            $stmt = $this->conectar()->prepare($sql);
+            $stmt->execute();
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        }
+
+        return [];
+    }
 }

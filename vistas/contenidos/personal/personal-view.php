@@ -46,7 +46,7 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                 </td>
                                 <td><?= htmlspecialchars($u['planta_nombre'] ?? 'Sin planta', ENT_QUOTES, 'UTF-8') ?></td>
                                 <td class="text-end text-nowrap">
-                                    <a href="<?= $_ENV['BASE_URL'] ?>usuario/<?= (int) $u['id'] ?>/"
+                                    <a href="<?= $_ENV['BASE_URL'] ?>edit_usuario/<?= (int) $u['id'] ?>/"
                                         class="btn btn-sm btn-outline-primary" title="Modificar"><i class="bi bi-pencil"></i></a>
                                     <button type="button" class="btn btn-sm btn-outline-secondary btn-bloquear"
                                         data-id="<?= (int) $u['id'] ?>" title="Bloquear"><i class="bi bi-lock"></i></button>

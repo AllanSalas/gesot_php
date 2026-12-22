@@ -30,7 +30,7 @@ $baseUrl = $_ENV['BASE_URL'];
             <small class="text-muted">Accesos rápidos y resumen general</small>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a href="<?php echo $baseUrl; ?>new_usuario/" class="btn btn-primary btn-sm">
+            <a href="<?php echo $baseUrl; ?>personal/" class="btn btn-primary btn-sm">
                 <i class="bi bi-people me-1"></i>Personal
             </a>
             <a href="<?php echo $baseUrl; ?>evaluaciones/" class="btn btn-outline-secondary btn-sm">

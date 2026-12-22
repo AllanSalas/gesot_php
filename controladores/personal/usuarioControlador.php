@@ -130,4 +130,9 @@ class usuarioControlador extends usuarioModelo
 
         return $AllInfo;
     }
+
+    public function datos_usuario_controlador($tipo, $id)
+    {
+        return usuarioModelo::datos_usuario_modelo($tipo, $id);
+    }
 }

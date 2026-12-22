@@ -21,6 +21,8 @@ if ($vistas == "logout") {
 
 /* La sesion se revisa antes de enviar HTML */
 if (!$esPublica) {
+	
+	$pagina=explode("/", $_GET['views']);
 	if (!isset($_SESSION['token_gesot'])) {
 		$lc = new loginControlador();
 		echo $lc->forzar_cierre_sesion_controlador();
