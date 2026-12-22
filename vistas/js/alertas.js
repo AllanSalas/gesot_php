@@ -1,4 +1,4 @@
-const formularios_ajax = document.querySelectorAll(".FormularioAjax");
+
 
 function enviar_formulario_ajax(e){
 	e.preventDefault();
@@ -61,8 +61,11 @@ function enviar_formulario_ajax(e){
 
 }
 
-formularios_ajax.forEach(formularios => {
-	formularios.addEventListener("submit", enviar_formulario_ajax);
+document.addEventListener("submit", (e) => {
+	const formulario = e.target.closest(".FormularioAjax");
+	if (formulario) {
+		enviar_formulario_ajax.call(formulario, e);
+	}
 });
 
 function alertas_ajax(alerta){
@@ -70,14 +73,14 @@ function alertas_ajax(alerta){
 		Swal.fire({
 			title: alerta.Titulo,
 			text: alerta.Texto,
-			type: alerta.Tipo,
+			icon: alerta.Tipo,
 			confirmButtonText: 'Aceptar'
 		});
 	}else if(alerta.Alerta==="recargar"){
 		Swal.fire({
 			title: alerta.Titulo,
 			text: alerta.Texto,
-			type: alerta.Tipo,
+			icon: alerta.Tipo,
 			confirmButtonText: 'Aceptar'
 		}).then((result) => {
 			if(result.value){
@@ -88,7 +91,7 @@ function alertas_ajax(alerta){
 		Swal.fire({
 			title: alerta.Titulo,
 			text: alerta.Texto,
-			type: alerta.Tipo,
+			icon: alerta.Tipo,
 			confirmButtonText: 'Aceptar'
 		}).then((result) => {
 			if(result.value){

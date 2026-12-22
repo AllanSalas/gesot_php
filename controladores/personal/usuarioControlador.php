@@ -217,8 +217,35 @@ class usuarioControlador extends usuarioModelo
         return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario actualizado.' : 'No se pudo actualizar.'];
     }
 
-    public function bloquear_usuario_controlador(int $id)
+    public function bloquear_usuario_controlador(int $id): array
     {
-        return $this->bloquear_usuario_modelo($id);
+        // 1. Token y rol (el administrador solo visualiza)
+        if (
+            !$this->puede_ver_personal()
+            || (int) $_SESSION['level'] === 1
+            || !hash_equals($_SESSION['token_gesot'], (string) ($_POST['token'] ?? ''))
+        ) {
+            return ['ok' => false, 'mensaje' => 'Solicitud no autorizada.'];
+        }
+
+        // 2. El usuario debe estar en la lista que esta sesión puede ver
+        $nivelMinimo = (int) $_SESSION['level'] === 2 ? 3 : 2;
+        $permitido = false;
+
+        foreach ($this->listar_usuarios_controlador() as $u) {
+            if ((int) $u['id'] === $id && (int) $u['nivel'] >= $nivelMinimo) {
+                $permitido = true;
+                break;
+            }
+        }
+
+        if (!$permitido) {
+            return ['ok' => false, 'mensaje' => 'No puedes bloquear a este usuario.'];
+        }
+
+        // 3. Bloquear
+        $ok = $this->bloquear_usuario_modelo($id);
+
+        return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario bloqueado.' : 'No se pudo bloquear.'];
     }
 }

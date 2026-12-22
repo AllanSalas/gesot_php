@@ -1,20 +1,28 @@
 <?php
 
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+use App\controladores\sessionControlador;
 use App\controladores\personal\usuarioControlador;
 
-if (isset($_POST['bloquear_user'])) {
+// Lo mismo que hace index.php: cargar .env y abrir la sesión
+Dotenv\Dotenv::createImmutable(dirname(__DIR__))->load();
+(new sessionControlador())->verificarSession();
 
-    $ins_usuario = new usuarioControlador();
-
-    /*--------- Bloquear un usuario desde tabla principal de Personal ---------*/
-    if (isset($_POST['bloquear_user'])) {
-        $id_user = $_POST['bloquear_user'];
-        $ins_usuario->bloquear_usuario_controlador($id_user);
-    }
-} else {
-    session_start(['name' => 'GESOT']);
-    session_unset();
-    session_destroy();
-    header("Location: " . $_ENV['BASE_URL']  . "login/");
+// Si no es la petición esperada, fuera
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['bloquear_user'])) {
+    header('Location: ' . $_ENV['BASE_URL'] . 'login/');
     exit();
 }
+
+$controlador = new usuarioControlador();
+$resultado = $controlador->bloquear_usuario_controlador((int) $_POST['bloquear_user']);
+
+// Traducir la respuesta al formato que entiende alertas.js
+header('Content-Type: application/json; charset=utf-8');
+echo json_encode([
+    'Alerta' => $resultado['ok'] ? 'recargar' : 'simple',
+    'Titulo' => $resultado['ok'] ? 'Listo' : 'Atención',
+    'Texto'  => $resultado['mensaje'],
+    'Tipo'   => $resultado['ok'] ? 'success' : 'error',
+]);

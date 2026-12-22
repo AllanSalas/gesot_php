@@ -65,6 +65,7 @@ if (!$esPublica) {
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 		<script src="<?php echo $_ENV['BASE_URL']; ?>vistas/js/scripts.js"></script>
 		<script src="<?php echo $_ENV['BASE_URL']; ?>vistas/js/alertas.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
 	<?php	}	?>
 </body>
 

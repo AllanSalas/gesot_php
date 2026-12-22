@@ -50,7 +50,9 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                         <a href="<?= $_ENV['BASE_URL'] ?>edit_usuario/<?= (int) $u['id'] ?>/"
                                             class="btn btn-sm btn-outline-primary" title="Modificar"><i class="bi bi-pencil"></i></a>
 
-                                        <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST" class="d-inline-block m-0">
+                                        <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
+                                            class="FormularioAjax d-inline-block m-0" data-form="estado">
+                                            <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
                                             <input type="hidden" name="bloquear_user" value="<?= (int) $u['id'] ?>">
                                             <button type="submit" class="btn btn-sm btn-outline-secondary btn-bloquear"
                                                 title="Bloquear"><i class="bi bi-lock"></i></button>
