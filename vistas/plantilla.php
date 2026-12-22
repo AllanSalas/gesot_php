@@ -53,7 +53,6 @@ if (!$esPublica) {
 		<div class="container-fluid flex-grow-1 d-flex flex-column">
 			<div class="row flex-grow-1">
 				<?php include "./vistas/inc/NavLateral.php"; ?>
-
 				<div class="col-12 col-lg d-flex flex-column p-0">
 					<main class="flex-grow-1">
 						<?php include $vistas; ?>

@@ -61,10 +61,10 @@ class usuarioModelo extends mainModelo
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    protected function existe_email_modelo(string $email): bool
+    protected function existe_email_modelo(string $email, int $excluirId = 0): bool
     {
-        $stmt = $this->conectar()->prepare("SELECT id FROM users WHERE email = :email LIMIT 1");
-        $stmt->execute([':email' => $email]);
+        $stmt = $this->conectar()->prepare("SELECT id FROM users WHERE email = :email AND id != :id LIMIT 1");
+        $stmt->execute([':email' => $email, ':id' => $excluirId]);
         return $stmt->fetch() !== false;
     }
 
@@ -183,5 +183,32 @@ class usuarioModelo extends mainModelo
         }
 
         return [];
+    }
+
+    protected function actualizar_usuario_modelo(int $id, array $datos): bool
+    {
+        $sql = "UPDATE users SET name = :name, email = :email, nivel = :nivel,
+            plantaId = :plantaId, grupoId = :grupoId, encargadoId = :encargadoId,
+            updatedAt = NOW()";
+
+        $params = [
+            ':id'          => $id,
+            ':name'        => $datos['name'],
+            ':email'       => $datos['email'],
+            ':nivel'       => $datos['nivel'],
+            ':plantaId'    => $datos['plantaId'],
+            ':grupoId'     => $datos['grupoId'],
+            ':encargadoId' => $datos['encargadoId'],
+        ];
+
+        // La clave solo se cambia si viene una nueva
+        if ($datos['password'] !== null) {
+            $sql .= ", password = :password";
+            $params[':password'] = $datos['password'];
+        }
+
+        $sql .= " WHERE id = :id AND nivel > 1";
+
+        return $this->conectar()->prepare($sql)->execute($params);
     }
 }

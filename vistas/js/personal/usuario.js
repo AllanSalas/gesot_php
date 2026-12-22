@@ -52,6 +52,9 @@ document.addEventListener("DOMContentLoaded", () => {
         selGrupo.add(option);
       });
 
+       // cargarGrupos();
+
+
     const grupoActual = selGrupo.dataset.actual;
     const existe = [...selGrupo.options].some((o) => o.value === grupoActual);
 
@@ -61,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     // Habilita el select solo cuando hay una planta seleccionada y resetea jefatura
     selGrupo.disabled = plantaId === "";
-    limpiarJefatura();
+    //limpiarJefatura();
   };
 
   // Escucha cambios en cascada: planta -> grupos -> jefatura
