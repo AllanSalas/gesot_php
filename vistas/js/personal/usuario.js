@@ -52,8 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
         selGrupo.add(option);
       });
 
-       // cargarGrupos();
-
+    // cargarGrupos();
 
     const grupoActual = selGrupo.dataset.actual;
     const existe = [...selGrupo.options].some((o) => o.value === grupoActual);
@@ -122,3 +121,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/*
+id=btnGuarzzdar
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.querySelector("#btnGuarzzdar");
+  if (!btn) return;
+
+  const random = (number) => Math.floor(Math.random() * (number + 1));
+
+  btn.addEventListener("click", () => {
+    const rndCol = `rgb(${random(255)} ${random(255)} ${random(255)})`;
+    document.body.style.backgroundColor = rndCol;
+  });
+});
+*/

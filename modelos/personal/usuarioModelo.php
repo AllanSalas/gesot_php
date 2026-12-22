@@ -211,4 +211,15 @@ class usuarioModelo extends mainModelo
 
         return $this->conectar()->prepare($sql)->execute($params);
     }
+
+    // usuarioModelo.php
+    protected function bloquear_usuario_modelo(int $id, int $estado = 0): bool
+    {
+        $sql = "UPDATE users SET estado = :estado WHERE id = :id AND nivel > 1";
+        $stmt = $this->conectar()->prepare($sql);
+        return $stmt->execute([
+            ':estado' => $estado,
+            ':id'     => $id,
+        ]);
+    }
 }

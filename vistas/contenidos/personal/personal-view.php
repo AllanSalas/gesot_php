@@ -46,12 +46,19 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                 </td>
                                 <td><?= htmlspecialchars($u['planta_nombre'] ?? 'Sin planta', ENT_QUOTES, 'UTF-8') ?></td>
                                 <td class="text-end text-nowrap">
-                                    <a href="<?= $_ENV['BASE_URL'] ?>edit_usuario/<?= (int) $u['id'] ?>/"
-                                        class="btn btn-sm btn-outline-primary" title="Modificar"><i class="bi bi-pencil"></i></a>
-                                    <button type="button" class="btn btn-sm btn-outline-secondary btn-bloquear"
-                                        data-id="<?= (int) $u['id'] ?>" title="Bloquear"><i class="bi bi-lock"></i></button>
-                                    <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar"
-                                        data-id="<?= (int) $u['id'] ?>" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    <div class="d-inline-flex align-items-center gap-1">
+                                        <a href="<?= $_ENV['BASE_URL'] ?>edit_usuario/<?= (int) $u['id'] ?>/"
+                                            class="btn btn-sm btn-outline-primary" title="Modificar"><i class="bi bi-pencil"></i></a>
+
+                                        <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST" class="d-inline-block m-0">
+                                            <input type="hidden" name="bloquear_user" value="<?= (int) $u['id'] ?>">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary btn-bloquear"
+                                                title="Bloquear"><i class="bi bi-lock"></i></button>
+                                        </form>
+
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar"
+                                            data-id="<?= (int) $u['id'] ?>" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -61,3 +68,4 @@ $usuarios = $controlador->listar_usuarios_controlador();
         </div>
     </div>
 </div>
+<script src="<?php echo $_ENV['BASE_URL']; ?>vistas/js/personal/usuario.js"></script>

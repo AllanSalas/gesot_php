@@ -216,4 +216,9 @@ class usuarioControlador extends usuarioModelo
 
         return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario actualizado.' : 'No se pudo actualizar.'];
     }
+
+    public function bloquear_usuario_controlador(int $id)
+    {
+        return $this->bloquear_usuario_modelo($id);
+    }
 }
