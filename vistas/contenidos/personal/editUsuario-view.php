@@ -102,7 +102,7 @@ if (is_array($datos_usuario) && count($datos_usuario) === 1) {
                                     name="tipo_cuenta"
                                     id="rol-<?= $valor ?>"
                                     value="<?= $valor ?>"
-                                    <?= $valor === $cargo ? 'checked' : '' ?>
+                                    <?= $valor === $cargo ? 'checked' : '' ?>>
                                     <label class="btn btn-outline-primary" for="rol-<?= $valor ?>"><?= $texto ?></label>
                             <?php endforeach; ?>
                         </div>
