@@ -1,6 +1,7 @@
 <?php
 
 use App\controladores\personal\usuarioControlador;
+use App\modelos\mainModelo;
 
 $controlador = new usuarioControlador();
 if (!$controlador->puede_ver_personal()) {
@@ -39,7 +40,7 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                 default => ['primary', 'Técnico'],
                             };
                         ?>
-                            <tr>
+                            <tr class="<?= (int) $u['estado'] === 1 ? '' : 'table-secondary' ?>">
                                 <td class="fw-semibold"><?= htmlspecialchars($u['usuario_nombre'], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td>
                                     <span class="badge rounded-pill bg-<?= $color ?>-subtle text-<?= $color ?>-emphasis"><?= $rol ?></span>
@@ -47,12 +48,12 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                 <td><?= htmlspecialchars($u['planta_nombre'] ?? 'Sin planta', ENT_QUOTES, 'UTF-8') ?></td>
                                 <td class="text-end text-nowrap">
                                     <div class="d-inline-flex align-items-center gap-1">
-                                        <a href="<?= $_ENV['BASE_URL'] ?>edit_usuario/<?= (int) $u['id'] ?>/"
+                                        <a href="<?= $_ENV['BASE_URL'] ?>edit_usuario/<?= mainModelo::decryption((int) $u['id']) ?>/"
                                             class="btn btn-sm btn-outline-primary" title="Modificar"><i class="bi bi-pencil"></i></a>
 
                                         <?php if ((int) $u['estado'] === 1){  ?>
                                         <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
-                                            class="FormularioAjax d-inline-block m-0" data-form="estado">
+                                            class="FormularioAjax d-inline-block m-0" data-form="bloquear">
                                             <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
                                             <input type="hidden" name="bloquear_user" value="<?= (int) $u['id'] ?>">
                                             <button
@@ -64,7 +65,7 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                         </form>
                                         <?php } else { ?>
                                          <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
-                                            class="FormularioAjax d-inline-block m-0" data-form="estado">
+                                            class="FormularioAjax d-inline-block m-0" data-form="desbloquear">
                                             <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
                                             <input type="hidden" name="desbloquear_user" value="<?= (int) $u['id'] ?>">
                                             <button

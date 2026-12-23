@@ -125,7 +125,6 @@ $grupos  = $controlador->grupos_permitidos_controlador();
                 <div class="col-md-6">
                     <label for="grupoId" class="form-label">Grupo</label>
                     <select class="form-select" id="grupoId" name="grupoId" required disabled
-                        <select class="form-select" id="grupoId" name="grupoId" required disabled
                         data-actual="<?= (int) $campos['grupoId'] ?>"
                         data-grupos="<?= htmlspecialchars(json_encode($grupos), ENT_QUOTES, 'UTF-8') ?>">
                     </select>
