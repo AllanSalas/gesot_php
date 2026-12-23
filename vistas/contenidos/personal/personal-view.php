@@ -48,33 +48,33 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                 <td><?= htmlspecialchars($u['planta_nombre'] ?? 'Sin planta', ENT_QUOTES, 'UTF-8') ?></td>
                                 <td class="text-end text-nowrap">
                                     <div class="d-inline-flex align-items-center gap-1">
-                                        <a href="<?= $_ENV['BASE_URL'] ?>edit_usuario/<?= mainModelo::decryption((int) $u['id']) ?>/"
+                                        <a href="<?= $_ENV['BASE_URL'] ?>edit_usuario/<?= $controlador->encryption((string) $u['id']) ?>/"
                                             class="btn btn-sm btn-outline-primary" title="Modificar"><i class="bi bi-pencil"></i></a>
 
-                                        <?php if ((int) $u['estado'] === 1){  ?>
-                                        <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
-                                            class="FormularioAjax d-inline-block m-0" data-form="bloquear">
-                                            <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
-                                            <input type="hidden" name="bloquear_user" value="<?= (int) $u['id'] ?>">
-                                            <button
-                                                type="submit"
-                                                class="btn btn-sm btn-outline-secondary btn-bloquear"
-                                                title="Bloquear">
-                                                <i class="bi bi-lock"></i>
-                                            </button>
-                                        </form>
+                                        <?php if ((int) $u['estado'] === 1) {  ?>
+                                            <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
+                                                class="FormularioAjax d-inline-block m-0" data-form="bloquear">
+                                                <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
+                                                <input type="hidden" name="bloquear_user" value="<?= (int) $u['id'] ?>">
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-sm btn-outline-secondary btn-bloquear"
+                                                    title="Bloquear">
+                                                    <i class="bi bi-lock"></i>
+                                                </button>
+                                            </form>
                                         <?php } else { ?>
-                                         <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
-                                            class="FormularioAjax d-inline-block m-0" data-form="desbloquear">
-                                            <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
-                                            <input type="hidden" name="desbloquear_user" value="<?= (int) $u['id'] ?>">
-                                            <button
-                                                type="submit"
-                                                class="btn btn-sm btn-outline-secondary btn-bloquear"
-                                                title="Desbloquear">
-                                                <i class="bi bi-unlock"></i>
-                                            </button>
-                                        </form>
+                                            <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
+                                                class="FormularioAjax d-inline-block m-0" data-form="desbloquear">
+                                                <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
+                                                <input type="hidden" name="desbloquear_user" value="<?= (int) $u['id'] ?>">
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-sm btn-outline-secondary btn-bloquear"
+                                                    title="Desbloquear">
+                                                    <i class="bi bi-unlock"></i>
+                                                </button>
+                                            </form>
                                         <?php } ?>
 
                                         <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar"

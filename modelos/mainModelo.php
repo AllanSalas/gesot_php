@@ -47,7 +47,7 @@ class mainModelo
         $iv = substr(hash('sha256', $_ENV['SECRET_KEY']), 0, 16);
         $output = openssl_encrypt($string, $_ENV['METHOD'], $key, 0, $iv);
         $output = base64_encode($output);
-        return $output;
+        return rtrim(strtr(base64_encode($output), '+/', '-_'), '=');
     }
 
 
@@ -56,7 +56,7 @@ class mainModelo
     {
         $key = hash('sha256', $_ENV['SECRET_KEY']);
         $iv = substr(hash('sha256', $_ENV['SECRET_KEY']), 0, 16);
-        $output = openssl_decrypt(base64_decode($string), $_ENV['METHOD'], $key, 0, $iv);
+        $output = openssl_decrypt(base64_decode(strtr($string, '-_', '+/')), $_ENV['METHOD'], $key, 0, $iv);
         return $output;
     }
 }

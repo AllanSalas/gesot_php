@@ -3,7 +3,7 @@
 use App\controladores\personal\usuarioControlador;
 
 $controlador = new usuarioControlador();
-$id = (int) ($pagina[1] ?? 0);
+$id = (int) $controlador->decryption((string) ($pagina[1]));
 
 if ($controlador->usuario_editable_controlador($id) === null) {
     echo '<div class="alert alert-warning py-2 small m-3">No puedes editar este usuario</div>';
