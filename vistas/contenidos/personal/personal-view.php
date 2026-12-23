@@ -50,13 +50,31 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                         <a href="<?= $_ENV['BASE_URL'] ?>edit_usuario/<?= (int) $u['id'] ?>/"
                                             class="btn btn-sm btn-outline-primary" title="Modificar"><i class="bi bi-pencil"></i></a>
 
+                                        <?php if ((int) $u['estado'] === 1){  ?>
                                         <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
                                             class="FormularioAjax d-inline-block m-0" data-form="estado">
                                             <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
                                             <input type="hidden" name="bloquear_user" value="<?= (int) $u['id'] ?>">
-                                            <button type="submit" class="btn btn-sm btn-outline-secondary btn-bloquear"
-                                                title="Bloquear"><i class="bi bi-lock"></i></button>
+                                            <button
+                                                type="submit"
+                                                class="btn btn-sm btn-outline-secondary btn-bloquear"
+                                                title="Bloquear">
+                                                <i class="bi bi-lock"></i>
+                                            </button>
                                         </form>
+                                        <?php } else { ?>
+                                         <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
+                                            class="FormularioAjax d-inline-block m-0" data-form="estado">
+                                            <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
+                                            <input type="hidden" name="desbloquear_user" value="<?= (int) $u['id'] ?>">
+                                            <button
+                                                type="submit"
+                                                class="btn btn-sm btn-outline-secondary btn-bloquear"
+                                                title="Desbloquear">
+                                                <i class="bi bi-unlock"></i>
+                                            </button>
+                                        </form>
+                                        <?php } ?>
 
                                         <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar"
                                             data-id="<?= (int) $u['id'] ?>" title="Eliminar"><i class="bi bi-trash"></i></button>

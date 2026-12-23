@@ -10,13 +10,21 @@ Dotenv\Dotenv::createImmutable(dirname(__DIR__))->load();
 (new sessionControlador())->verificarSession();
 
 // Si no es la petición esperada, fuera
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['bloquear_user'])) {
+if (
+    $_SERVER['REQUEST_METHOD'] !== 'POST'
+    || isset($_POST['bloquear_user'])
+    && isset($_POST['desbloquear_user'])
+) {
     header('Location: ' . $_ENV['BASE_URL'] . 'login/');
     exit();
 }
 
 $controlador = new usuarioControlador();
-$resultado = $controlador->bloquear_usuario_controlador((int) $_POST['bloquear_user']);
+if (isset($_POST['bloquear_user'])) {
+    $resultado = $controlador->bloquear_usuario_controlador((int) $_POST['bloquear_user']);
+} elseif (isset($_POST['desbloquear_user'])) {
+    $resultado = $controlador->desbloquear_usuario_controlador((int) $_POST['desbloquear_user']);
+}
 
 // Traducir la respuesta al formato que entiende alertas.js
 header('Content-Type: application/json; charset=utf-8');

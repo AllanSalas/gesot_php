@@ -8,7 +8,7 @@ class usuarioModelo extends mainModelo
 {
     protected function listar_usuarios_modelo(?int $encargadoId = null): array
     {
-        $sql = "SELECT u.id, u.name AS usuario_nombre, u.nivel, p.name AS planta_nombre
+        $sql = "SELECT u.id, u.name AS usuario_nombre, u.nivel, u.estado, p.name AS planta_nombre
             FROM users AS u
             LEFT JOIN plantas AS p ON u.plantaId = p.id
             WHERE u.nivel != 0";
@@ -216,7 +216,20 @@ class usuarioModelo extends mainModelo
     protected function bloquear_usuario_modelo(int $id, int $estado = 0): bool
     {
         $sql = "UPDATE users SET estado = :estado, updatedAt = NOW()
-            WHERE id = :id AND nivel > 1";
+            WHERE id = :id";
+        $stmt = $this->conectar()->prepare($sql);
+        $stmt->execute([
+            ':estado' => $estado,
+            ':id'     => $id,
+        ]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+        protected function desbloquear_usuario_modelo(int $id, int $estado = 1): bool
+    {
+        $sql = "UPDATE users SET estado = :estado, updatedAt = NOW()
+            WHERE id = :id";
         $stmt = $this->conectar()->prepare($sql);
         $stmt->execute([
             ':estado' => $estado,
