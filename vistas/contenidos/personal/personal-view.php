@@ -55,7 +55,7 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                             <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
                                                 class="FormularioAjax d-inline-block m-0" data-form="bloquear">
                                                 <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
-                                                <input type="hidden" name="bloquear_user" value="<?= (int) $u['id'] ?>">
+                                                <input type="hidden" name="bloquear_user" value="<?= $controlador->encryption((string) $u['id']) ?>">
                                                 <button
                                                     type="submit"
                                                     class="btn btn-sm btn-outline-secondary btn-bloquear"
@@ -67,7 +67,7 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                             <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
                                                 class="FormularioAjax d-inline-block m-0" data-form="desbloquear">
                                                 <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
-                                                <input type="hidden" name="desbloquear_user" value="<?= (int) $u['id'] ?>">
+                                                <input type="hidden" name="desbloquear_user" value="<?= $controlador->encryption((string) $u['id']) ?>">
                                                 <button
                                                     type="submit"
                                                     class="btn btn-sm btn-outline-secondary btn-bloquear"
@@ -77,8 +77,17 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                             </form>
                                         <?php } ?>
 
-                                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar"
-                                            data-id="<?= (int) $u['id'] ?>" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                        <form action="<?= $_ENV['BASE_URL'] ?>ajax/usuarioAjax.php" method="POST"
+                                            class="FormularioAjax d-inline-block m-0" data-form="delete">
+                                            <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token_gesot'], ENT_QUOTES, 'UTF-8') ?>">
+                                            <input type="hidden" name="eliminar_user" value="<?= $controlador->encryption((string) $u['id']) ?>">
+                                            <button
+                                                type="submit"
+                                                class="btn btn-sm btn-outline-secondary btn-bloquear"
+                                                title="Eliminar">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>

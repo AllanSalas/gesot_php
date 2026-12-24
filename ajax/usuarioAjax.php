@@ -21,9 +21,11 @@ if (
 
 $controlador = new usuarioControlador();
 if (isset($_POST['bloquear_user'])) {
-    $resultado = $controlador->bloquear_usuario_controlador((int) $_POST['bloquear_user']);
+    $resultado = $controlador->bloquear_usuario_controlador((string) $_POST['bloquear_user']);
 } elseif (isset($_POST['desbloquear_user'])) {
-    $resultado = $controlador->desbloquear_usuario_controlador((int) $_POST['desbloquear_user']);
+    $resultado = $controlador->desbloquear_usuario_controlador((string) $_POST['desbloquear_user']);
+}elseif (isset($_POST['eliminar_user'])) {
+    $resultado = $controlador->eliminar_usuario_controlador((string) $_POST['eliminar_user']);
 }
 
 // Traducir la respuesta al formato que entiende alertas.js

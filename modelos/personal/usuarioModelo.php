@@ -213,7 +213,7 @@ class usuarioModelo extends mainModelo
     }
 
     // usuarioModelo.php
-    protected function bloquear_usuario_modelo(int $id, int $estado = 0): bool
+    protected function bloquear_usuario_modelo(string $id, int $estado = 0): bool
     {
         $sql = "UPDATE users SET estado = :estado, updatedAt = NOW()
             WHERE id = :id";
@@ -226,13 +226,24 @@ class usuarioModelo extends mainModelo
         return $stmt->rowCount() > 0;
     }
 
-        protected function desbloquear_usuario_modelo(int $id, int $estado = 1): bool
+    protected function desbloquear_usuario_modelo(int $id, int $estado = 1): bool
     {
         $sql = "UPDATE users SET estado = :estado, updatedAt = NOW()
             WHERE id = :id";
         $stmt = $this->conectar()->prepare($sql);
         $stmt->execute([
             ':estado' => $estado,
+            ':id'     => $id,
+        ]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    protected function eliminar_usuario_modelo(int $id): bool
+    {
+        $sql = "DELETE * FROM users WHERE id = :id";
+        $stmt = $this->conectar()->prepare($sql);
+        $stmt->execute([
             ':id'     => $id,
         ]);
 

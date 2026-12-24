@@ -3,6 +3,7 @@
 namespace App\controladores\personal;
 
 use App\modelos\personal\usuarioModelo;
+use App\modelos\mainModelo;
 
 class usuarioControlador extends usuarioModelo
 {
@@ -11,6 +12,13 @@ class usuarioControlador extends usuarioModelo
         $nivel = $_SESSION['level'] ?? null;
         return is_numeric($nivel) && in_array((int) $nivel, [0, 1, 2], true);
     }
+
+    public function puede_usar_acciones(): bool
+    {
+        $nivel = $_SESSION['level'] ?? null;
+        return is_numeric($nivel) && (int) $nivel === 0;
+    }
+
 
     public function listar_usuarios_controlador(): array
     {
@@ -51,7 +59,7 @@ class usuarioControlador extends usuarioModelo
     {
         // 1. Permiso y token
         if (
-            !$this->puede_ver_personal()
+            !$this->puede_usar_acciones()
             || !hash_equals($_SESSION['token_gesot'], (string) ($_POST['token'] ?? ''))
         ) {
             return ['ok' => false, 'mensaje' => 'Solicitud no autorizada.'];
@@ -138,7 +146,7 @@ class usuarioControlador extends usuarioModelo
 
     public function usuario_editable_controlador(int $id): ?array
     {
-        if (!$this->puede_ver_personal()) {
+        if (!$this->puede_usar_acciones()) {
             return null;
         }
 
@@ -217,36 +225,60 @@ class usuarioControlador extends usuarioModelo
         return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario actualizado.' : 'No se pudo actualizar.'];
     }
 
-    public function bloquear_usuario_controlador(int $id): array
+    public function bloquear_usuario_controlador(string $id): array
     {
         // 1. Token y rol (el administrador solo visualiza)
         if (
-            !$this->puede_ver_personal()
+            !$this->puede_usar_acciones()
             || !hash_equals($_SESSION['token_gesot'], (string) ($_POST['token'] ?? ''))
         ) {
             return ['ok' => false, 'mensaje' => 'Solicitud no autorizada.'];
         }
+        $controlador = new usuarioControlador();
+        $nuevoId = $controlador->decryption((string) $id);
 
         // 2. Bloquear
-        $ok = $this->bloquear_usuario_modelo($id);
+        $ok = $this->bloquear_usuario_modelo($nuevoId);
 
         return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario bloqueado.' : 'No se pudo bloquear.'];
     }
 
-    
-  public function desbloquear_usuario_controlador(int $id): array
+
+    public function desbloquear_usuario_controlador(string $id): array
     {
         // 1. Token y rol (el administrador solo visualiza)
         if (
-            !$this->puede_ver_personal()
+            !$this->puede_usar_acciones()
             || !hash_equals($_SESSION['token_gesot'], (string) ($_POST['token'] ?? ''))
         ) {
             return ['ok' => false, 'mensaje' => 'Solicitud no autorizada.'];
         }
 
+        $controlador = new usuarioControlador();
+        $nuevoId = $controlador->decryption((string) $id);
+
         // 2. Bloquear
-        $ok = $this->desbloquear_usuario_modelo($id);
+        $ok = $this->desbloquear_usuario_modelo($nuevoId);
 
         return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario desbloqueado.' : 'No se pudo desbloquear.'];
     }
+
+    public function eliminar_usuario_controlador(string $id): array
+    {
+        // 1. Token y rol (el administrador solo visualiza)
+        if (
+            !$this->puede_usar_acciones()
+            || !hash_equals($_SESSION['token_gesot'], (string) ($_POST['token'] ?? ''))
+        ) {
+            return ['ok' => false, 'mensaje' => 'Solicitud no autorizada.'];
+        }
+
+        $controlador = new usuarioControlador();
+        $nuevoId = $controlador->decryption((string) $id);
+
+        // 2. Eliminar
+        $ok = $this->eliminar_usuario_modelo($nuevoId);
+
+        return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario desbloqueado.' : 'No se pudo desbloquear.'];
     }
+}
