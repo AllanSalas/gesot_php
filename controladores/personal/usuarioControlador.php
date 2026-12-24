@@ -279,6 +279,6 @@ class usuarioControlador extends usuarioModelo
         // 2. Eliminar
         $ok = $this->eliminar_usuario_modelo($nuevoId);
 
-        return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario desbloqueado.' : 'No se pudo desbloquear.'];
+        return ['ok' => $ok, 'mensaje' => $ok ? 'Usuario Eliminado.' : 'No se pudo eliminar.'];
     }
 }

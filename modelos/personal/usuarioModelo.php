@@ -241,7 +241,7 @@ class usuarioModelo extends mainModelo
 
     protected function eliminar_usuario_modelo(int $id): bool
     {
-        $sql = "DELETE * FROM users WHERE id = :id";
+       $sql = "DELETE FROM users WHERE id = :id AND nivel != 0";
         $stmt = $this->conectar()->prepare($sql);
         $stmt->execute([
             ':id'     => $id,

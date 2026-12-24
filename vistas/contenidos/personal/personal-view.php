@@ -83,7 +83,7 @@ $usuarios = $controlador->listar_usuarios_controlador();
                                             <input type="hidden" name="eliminar_user" value="<?= $controlador->encryption((string) $u['id']) ?>">
                                             <button
                                                 type="submit"
-                                                class="btn btn-sm btn-outline-secondary btn-bloquear"
+                                                class="btn btn-sm btn-outline-danger btn-bloquear"
                                                 title="Eliminar">
                                                 <i class="bi bi-trash"></i>
                                             </button>
